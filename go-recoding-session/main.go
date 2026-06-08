@@ -20,6 +20,7 @@ func main() {
 	fmt.Println(Capitalize("hello"))
 	fmt.Println(Punctuate([]string{"hello", "!", "i", "Hope", "you", "are", "fine", "?"}))
 	fmt.Println(ChangeA([]string{"hello", "a", "cat", "is", "a", "pet", "but", "an", "animal"}))
+	fmt.Println(AppendAn([]string{"onions are delicious"}))
 }
 
 // question join words in a slice
@@ -82,3 +83,21 @@ func ChangeA(str []string) []bool {
 	}
 	return newStr
 }
+
+func AppendAn(str []string) (string, []bool) {
+
+	vowel := "a e i o u h"
+	newStr := []bool{}
+	newWord := "an"
+
+	for i := 0; i < len(str); i++ {
+		if strings.ContainsAny(vowel, str[0]) {
+			newStr = append(newStr, true)
+		} else {
+			newStr = append(newStr, false)
+		}
+	}
+	return newWord, newStr
+}
+
+// if the first letter of a word is vowel append true else append an
